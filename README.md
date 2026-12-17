@@ -2,6 +2,8 @@
 
 A full-stack, production-grade SaaS Admin Dashboard built with **Next.js**, **TypeScript**, **Tailwind CSS v4**, **Framer Motion**, and **MongoDB Atlas**. Features strict dual-layer **Role-Based Access Control (RBAC)**, **Auth.js v5** session security, and real-time inventory analytics.
 
+🔗 **Live Demo:** [https://vortex-admin-pearl.vercel.app](https://vortex-admin-pearl.vercel.app)
+
 ---
 
 ## ✨ Key Features
@@ -12,7 +14,7 @@ A full-stack, production-grade SaaS Admin Dashboard built with **Next.js**, **Ty
   - Immediate blocking for deactivated (`Inactive`) accounts.
 
 - **Dual-Layer RBAC (Role-Based & Ownership-Based)**
-  - **Admins:** Full CRUD access to all Users and Products. Can create/edit/delete any product, manage user roles, and toggle account status.
+  - **Admins:** Full CRUD access to all Users and Products. Can create, edit, or delete any product, manage user roles, and toggle account status.
   - **Staff Members:** Can create new products and edit only the products they personally created. Cannot delete products or access User Management.
 
 - **Real-Time Dashboard Analytics (`/dashboard`)**
@@ -50,10 +52,61 @@ A full-stack, production-grade SaaS Admin Dashboard built with **Next.js**, **Ty
 
 ---
 
+## 🔐 RBAC Permission Matrix
+
+| Action | Admin | Staff |
+| :--- | :---: | :---: |
+| View Dashboard Analytics | ✅ | ✅ |
+| Create New Products | ✅ | ✅ |
+| Edit Own Created Products | ✅ | ✅ |
+| Edit Products Created by Others | ✅ | ❌ |
+| Delete Products | ✅ | ❌ |
+| Manage Users & Roles (CRUD) | ✅ | ❌ |
+
+---
+
 ## 🚀 Getting Started
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/FadiAbdoh/vortex-admin.git
+git clone [https://github.com/FadiAbdoh/vortex-admin.git](https://github.com/FadiAbdoh/vortex-admin.git)
 cd vortex-admin
 ```
+
+### 2. Install dependencies
+```bash
+npm install
+```
+
+### 3. Configure Environment Variables
+Create a `.env.local` file in the root directory and add your environment variables:
+
+```env
+MONGO=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/<dbname>?retryWrites=true&w=majority
+AUTH_SECRET=your_generated_auth_secret
+AUTH_URL=http://localhost:3000
+```
+
+> **Note:** Never commit `.env` or `.env.local` to version control. Ensure `.env*` is listed in your `.gitignore`.
+
+### 4. Run the development server
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
+
+---
+
+## 📦 Production Build
+
+```bash
+npm run build
+npm start
+```
+
+---
+
+## 📄 License
+
+This project is open source and available for educational and portfolio purposes.
