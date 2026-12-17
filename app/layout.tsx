@@ -12,51 +12,73 @@ export const viewport: Viewport = {
   ],
 };
 
+const siteUrl = "https://vortex-admin-pearl.vercel.app";
+
+const siteDescription =
+  "Modern, responsive Full-Stack Admin Dashboard built with Next.js App Router, TypeScript, MongoDB Atlas, and Tailwind CSS v4.";
+
 export const metadata: Metadata = {
-  // 1.
-  metadataBase: new URL("https://vortex-admin.vercel.app"), // استبدله برابط موقعك الفعلي عند النشر
-  title: "Vortex Admin | Full-Stack Dashboard",
-  description:
-    "Modern, responsive Full-Stack Admin Dashboard built with Next.js App Router, TypeScript, and Tailwind CSS v4.",
+  metadataBase: new URL(siteUrl),
+
+  title: {
+    default: "Vortex Admin | Full-Stack Dashboard",
+    template: "%s | Vortex Admin",
+  },
+
+  description: siteDescription,
+
   applicationName: "Vortex Admin",
   category: "technology",
+
   keywords: [
     "Next.js",
     "Admin Dashboard",
     "TypeScript",
     "Tailwind CSS",
-    "React",
+    "MongoDB",
+    "RBAC",
     "Full-Stack",
   ],
-  authors: [{ name: "Fadi Abdoh", url: "https://github.com/FadiAbdoh" }],
+
+  authors: [
+    {
+      name: "Fadi Abdoh",
+      url: "https://github.com/FadiAbdoh",
+    },
+  ],
+
   creator: "Fadi Abdoh",
 
-  // 2.
   alternates: {
     canonical: "/",
   },
 
-  // 3.(PWA / Mobile)
   icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    icon: [
+      {
+        url: "/icon.svg",
+        type: "image/svg+xml",
+      },
+    ],
     shortcut: "/icon.svg",
-    apple: "/icon.svg",
+    apple: "/apple-icon.png",
   },
+
   appleWebApp: {
     capable: true,
     title: "Vortex Admin",
     statusBarStyle: "black-translucent",
   },
+
   formatDetection: {
     telephone: false,
     email: false,
     address: false,
   },
 
-  // 4.(Homepage)
   robots: {
-    index: false,
-    follow: false,
+    index: true,
+    follow: true,
     googleBot: {
       index: true,
       follow: true,
@@ -66,20 +88,28 @@ export const metadata: Metadata = {
     },
   },
 
-  // 5.(Open Graph & Twitter)
   openGraph: {
     type: "website",
     locale: "en_US",
-    title: "Vortex Admin | Full-Stack Dashboard",
-    description:
-      "Modern, responsive Full-Stack Admin Dashboard built with Next.js App Router, TypeScript, and Tailwind CSS v4.",
+    url: siteUrl,
     siteName: "Vortex Admin",
+    title: "Vortex Admin | Full-Stack Dashboard",
+    description: siteDescription,
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Vortex Admin - Full-Stack Admin Dashboard",
+      },
+    ],
   },
+
   twitter: {
     card: "summary_large_image",
     title: "Vortex Admin | Full-Stack Dashboard",
-    description:
-      "Modern, responsive Full-Stack Admin Dashboard built with Next.js App Router, TypeScript, and Tailwind CSS v4.",
+    description: siteDescription,
+    images: ["/og-image.png"],
   },
 };
 
